@@ -1,0 +1,48 @@
+WEEK 03 - WINE CLASSIFICATION
+Dataset: built-in scikit-learn Wine dataset; shape=(178, 13); classes=[np.str_('class_0'), np.str_('class_1'), np.str_('class_2')]
+Features: ['alcohol', 'malic_acid', 'ash', 'alcalinity_of_ash', 'magnesium', 'total_phenols', 'flavanoids', 'nonflavanoid_phenols', 'proanthocyanins', 'color_intensity', 'hue', 'od280/od315_of_diluted_wines', 'proline']
+Target: wine class label (category: one of three cultivar classes).
+Rows: train=106, validation=36, held-out test=36
+Validation accuracy - Logistic Regression: 1.0000
+Validation accuracy - KNN: 0.9722
+Validation accuracy - SVM: 0.9722
+Selected by validation accuracy: Logistic Regression
+Held-out test accuracy: 0.9722
+Held-out examples (actual -> predicted):
+class_0 -> class_0
+class_2 -> class_1
+class_0 -> class_0
+class_1 -> class_1
+class_1 -> class_1
+class_0 -> class_0
+class_0 -> class_0
+class_1 -> class_1
+class_1 -> class_1
+class_2 -> class_2
+Confusion matrix:
+[[12  0  0]
+ [ 0 14  0]
+ [ 0  1  9]]
+Classification report:
+              precision    recall  f1-score   support
+
+     class_0       1.00      1.00      1.00        12
+     class_1       0.93      1.00      0.97        14
+     class_2       1.00      0.90      0.95        10
+
+    accuracy                           0.97        36
+   macro avg       0.98      0.97      0.97        36
+weighted avg       0.97      0.97      0.97        36
+
+Observation: validation selects the model; held-out data estimates performance on this split.
+Limitation: this small teaching dataset does not establish performance on unrelated real deployments.
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

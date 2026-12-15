@@ -1,0 +1,28 @@
+WEEK 03 - NUMERIC REGRESSION
+Data provenance: 16 fictional rows created in this script.
+Feature: weekly study hours. Target: practice quiz score (numeric).
+Rows: development=12, held-out test=4
+Development - Dummy Regressor (mean baseline): MSE=233.3889, MAE=13.5000, R2=0.0000
+Development - Linear Regression: MSE=0.7656, MAE=0.7309, R2=0.9967
+Development - Polynomial Regression (degree 2): MSE=0.2725, MAE=0.4562, R2=0.9988
+Selected by lowest development MSE: Polynomial Regression (degree 2)
+Held-out test MSE: 0.3561
+Held-out test MAE: 0.4989
+Held-out test R2: 0.9961
+Held-out examples (actual numeric -> predicted numeric):
+61.0 -> 61.47
+51.0 -> 52.01
+67.0 -> 67.42
+42.0 -> 41.90
+Observation: regression predicts a numeric quantity; classification predicts a category.
+Limitation: this small fictional dataset is for learning and does not establish real-world performance.
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
